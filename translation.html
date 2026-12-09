@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Журнал переводов — Синяя тушь</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cobalt:#1c3f94;
+  --cobalt-deep:#0f2566;
+  --sky:#7fa6e6;
+  --mist:#e8eefb;
+  --snow:#fbfcff;
+  --cream:#f7eed6;
+  --cream-deep:#eddfb8;
+  --ink:#16213f;
+  --serif:"PT Serif",Georgia,"Times New Roman",serif;
+  --sans:"PT Sans","Noto Sans JP",system-ui,sans-serif;
+  --display:"Ruslan Display","PT Serif",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--serif);line-height:1.75;font-size:17px}
+a{color:var(--cobalt)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+/* Гжельская кайма */
+.border-strip{
+  height:34px;
+  background-color:var(--cream);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='34' viewBox='0 0 46 34'%3E%3Cg fill='%231c3f94'%3E%3Cellipse cx='23' cy='9' rx='3.2' ry='6.5'/%3E%3Cellipse cx='23' cy='25' rx='3.2' ry='6.5'/%3E%3Cellipse cx='15' cy='17' rx='6.5' ry='3.2'/%3E%3Cellipse cx='31' cy='17' rx='6.5' ry='3.2'/%3E%3C/g%3E%3Ccircle cx='23' cy='17' r='2.6' fill='%23f7eed6'/%3E%3Cg fill='%237fa6e6'%3E%3Ccircle cx='2' cy='17' r='2'/%3E%3Ccircle cx='44' cy='17' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat-x;
+  background-position:center;
+  border-top:3px solid var(--cobalt);
+  border-bottom:3px solid var(--cobalt);
+}
+
+header.site{background:var(--cobalt-deep);color:var(--snow)}
+.bar{max-width:1040px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+.logo{font-family:var(--display);font-size:1.7rem;text-decoration:none;color:var(--snow);letter-spacing:.02em}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
+nav a{font-family:var(--sans);color:var(--mist);text-decoration:none;padding:4px 2px;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--sky);color:#fff}
+
+main{max-width:1040px;margin:0 auto;padding:0 24px}
+
+
+footer.site{background:var(--cobalt-deep);color:var(--mist);margin-top:40px}
+footer .inner{max-width:1040px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;font-family:var(--sans);font-size:.92rem}
+/* Журнал переводов */
+.page-head{background:var(--cobalt);color:var(--snow);text-align:center;padding:44px 24px 38px}
+.page-head h1{font-family:var(--display);font-weight:400;font-size:clamp(2rem,5vw,3rem);margin:0 0 6px}
+.page-head p{margin:0;color:var(--mist);font-style:italic}
+.layout{max-width:1040px;margin:0 auto;padding:48px 24px 40px;display:flex;gap:36px;align-items:flex-start}
+.main-col{flex:3;min-width:0}
+.side-col{flex:1;min-width:210px;position:sticky;top:20px}
+.back{display:inline-block;font-family:var(--sans);font-weight:700;text-decoration:none;margin-bottom:24px}
+.back:hover{text-decoration:underline}
+.note{background:var(--snow);border:3px solid var(--cobalt);margin-bottom:30px;box-shadow:6px 6px 0 var(--cream-deep)}
+.note-head{background:var(--cobalt-deep);color:var(--snow);display:flex;gap:14px;padding:16px 22px;align-items:flex-start}
+.badge{flex:none;width:32px;height:32px;border-radius:50%;background:var(--cream);color:var(--cobalt-deep);font-family:var(--sans);font-weight:700;display:flex;align-items:center;justify-content:center}
+.jp{font-family:var(--sans);font-size:1.1rem;line-height:1.55}
+.jp small{display:block;color:var(--sky);font-size:.8rem;margin-top:2px}
+.ru{background:var(--cobalt);color:var(--cream);padding:14px 22px;font-size:1.12rem;font-style:italic;line-height:1.55;border-top:2px solid var(--sky);border-bottom:2px solid var(--sky)}
+.toggle{width:100%;text-align:left;font-family:var(--sans);font-weight:700;font-size:.92rem;color:var(--cobalt-deep);background:var(--cream);border:0;padding:12px 22px;cursor:pointer;display:flex;justify-content:space-between}
+.toggle:hover{background:var(--cream-deep)}
+.note-body{display:none;padding:20px 22px 8px}
+.note-body.open{display:block}
+.note-body h3{font-family:var(--sans);font-size:.95rem;color:var(--cobalt);margin:0 0 14px;padding-bottom:6px;border-bottom:2px solid var(--sky)}
+.row{display:grid;grid-template-columns:170px 1fr;gap:4px 18px;padding:12px 0;border-top:1px dashed var(--sky);font-family:var(--sans);font-size:.95rem;line-height:1.7}
+.row:first-of-type{border-top:0}
+.word{font-family:var(--serif);font-weight:700;color:var(--cobalt)}
+.tag{display:inline-block;background:var(--cream-deep);color:var(--cobalt-deep);font-size:.78rem;font-weight:700;padding:0 8px;margin-left:6px;border-radius:2px}
+.hint{color:#4a587f;font-size:.88rem}
+.side{background:var(--snow);border:3px solid var(--cobalt);padding:20px;box-shadow:6px 6px 0 var(--cream-deep)}
+.side h2{font-family:var(--display);font-weight:400;font-size:1.3rem;color:var(--cobalt);margin:0 0 10px}
+.side a{display:block;font-family:var(--sans);font-weight:700;text-decoration:none;padding:10px 6px;border-bottom:1px dashed var(--sky);color:var(--cobalt-deep)}
+.side a:last-child{border-bottom:0}
+.side a:hover{background:var(--cream);color:var(--cobalt)}
+@media(max-width:760px){.layout{flex-direction:column}.side-col{position:static;width:100%}.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="logo" href="index.html">Синяя тушь</a>
+    <nav aria-label="Главное меню">
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="translation.html" aria-current="page">Переводы</a></li>
+        <li><a href="blog.html">Блог</a></li>
+        <li><a href="gallery.html">Галерея</a></li>
+        <li><a href="contact.html">Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="border-strip" aria-hidden="true"></div>
+</header>
+<div class="page-head"><h1>Журнал переводов</h1><p>Японский оригинал → русский перевод + разбор грамматики</p></div>
+<div class="layout"><div class="main-col">
+<a class="back" href="index.html">← На главную</a>
+<article class="note"><div class="note-head"><div class="badge">★</div><div class="jp">「私の人生は、その瞬間から始まったような気がする。」<small>小説翻訳 / Литературный перевод</small></div></div>
+<div class="ru">«Мне кажется, что моя жизнь началась с того мгновения.»</div>
+<button class="toggle" onclick="tg(this)"><span>Разбор слов и грамматики</span><span>▲</span></button>
+<div class="note-body open"><h3>Разбор слов</h3><div class="row"><div class="word">Мне кажется</div><div>「私には〜と思える」<span class="tag">дательный падеж</span><br>мне は я（私）の与格。<br><span class="hint">イタリア語の A me pare に近い構造。</span></div></div><div class="row"><div class="word">что</div><div>「〜ということ」英語の that。前にカンマを置く。</div></div><div class="row"><div class="word">моя жизнь</div><div>моя = 「私の」（女性形） ／ жизнь = 人生・生活（女性名詞）<br><span class="hint">所有詞は名詞の性に合わせる。</span></div></div><div class="row"><div class="word">началась</div><div>начаться（始まる）の過去形・女性形。<span class="tag">совершенный вид</span><br>-ась は女性、語尾 -ся/-сь が「自然に始まる」自動詞の印。<br><span class="hint">イタリア語と違い、ここに接続法は要らない。</span></div></div><div class="row"><div class="word">с того мгновения</div><div>с + 生格 =「〜から」 ／ того мгновения = その瞬間（生格）<span class="tag">родительный падеж</span></div></div></div></article>
+<article class="note"><div class="note-head"><div class="badge">1</div><div class="jp">「よし！河童を捕まえて一攫千金目指すぞ！」<small>Оригинал / Японский диалог</small></div></div>
+<div class="ru">«Решено! Поймаю каппу и разбогатею в один миг!»</div>
+<button class="toggle" onclick="tg(this)"><span>Разбор слов и грамматики</span><span>▲</span></button>
+<div class="note-body open"><h3>Разбор слов</h3><div class="row"><div class="word">Решено!</div><div>「よし！」「決まり！」<br>решить の被動過去分詞中性形。決意を示す掛け声。</div></div><div class="row"><div class="word">Поймаю</div><div>「捕まえるぞ」 поймать の未来形・一人称単数。<span class="tag">совершенный вид</span><br><span class="hint">完了体の現在形は未来を表す。</span></div></div><div class="row"><div class="word">каппу</div><div>「河童を」 каппа（女性名詞）の対格 -у。<span class="tag">винительный падеж</span><br>日本文化由来なので音をそのまま使う。必要なら注記を足す。</div></div><div class="row"><div class="word">и разбогатею</div><div>「そして金持ちになる」 разбогатеть（金持ちになる）の未来形。<span class="tag">совершенный вид</span></div></div><div class="row"><div class="word">в один миг</div><div>「一瞬で」「一気に」 миг = 瞬間。<br><span class="hint">一攫千金の「一気に」のニュアンスを担う。</span></div></div></div></article>
+<article class="note"><div class="note-head"><div class="badge">2</div><div class="jp">「借金作ってなにしてるの？」<small>Оригинал / Японский диалог</small></div></div>
+<div class="ru">«Ты наделал долгов — что ты вообще делаешь?»</div>
+<button class="toggle" onclick="tg(this)"><span>Разбор слов и грамматики</span><span>▲</span></button>
+<div class="note-body open"><h3>Разбор слов</h3><div class="row"><div class="word">Ты наделал</div><div>「作ってしまった」 наделать の過去形・男性形。<span class="tag">совершенный вид</span><br>на- は「たくさん〜する」の接頭辞。女性が言われるなら наделала。</div></div><div class="row"><div class="word">долгов</div><div>「借金（を）」 долг の生格複数。<span class="tag">родительный падеж</span><br>наделать は生格を取る。</div></div><div class="row"><div class="word">что</div><div>「何」疑問詞。対格だが形は主格と同じ。</div></div><div class="row"><div class="word">ты вообще делаешь</div><div>делать の現在形・二人称。<span class="tag">несовершенный вид</span>「〜している最中」<br>вообще =「いったい」「そもそも」と呆れた気持ちを足す。</div></div></div></article>
+<article class="note"><div class="note-head"><div class="badge">3</div><div class="jp">「あんたなんか人間じゃない」<small>Оригинал / Японский диалог</small></div></div>
+<div class="ru">«Ты даже не человек.»</div>
+<button class="toggle" onclick="tg(this)"><span>Разбор слов и грамматики</span><span>▲</span></button>
+<div class="note-body open"><h3>Разбор слов</h3><div class="row"><div class="word">Ты</div><div>「あんた」二人称単数。親しい相手や見下す相手に使う。</div></div><div class="row"><div class="word">даже</div><div>「〜さえ」「〜ですら」強調の助詞。</div></div><div class="row"><div class="word">не</div><div>否定「〜ない」。直後の語の前に置く。</div></div><div class="row"><div class="word">человек</div><div>「人間」男性名詞。<br><span class="hint">ロシア語の現在形は быть（〜である）を省く（ゼロ・コピュラ）。だから動詞が見えない。</span></div></div></div></article>
+<!-- Добавляйте новые заметки копированием блока article.note -->
+</div>
+<aside class="side-col"><div class="side"><h2>Меню</h2>
+<a class="sidebar-link" href="grammar.html">文法ノート</a>
+      <a class="sidebar-link" href="novel.html">小説翻訳</a>
+      <a class="sidebar-link" href="studyblog.html">勉強のひとことブログ</a>
+      <a class="sidebar-link" href="dictionary.html">辞書</a>
+</div></aside></div>
+<footer class="site">
+  <div class="border-strip" aria-hidden="true"></div>
+  <div class="inner">
+    <span>© 2026 Синяя тушь</span>
+    <span>Манга и переводы — Azalea Creative Room</span>
+  </div>
+</footer>
+<script>
+function tg(b){var d=b.nextElementSibling;d.classList.toggle('open');b.lastElementChild.textContent=d.classList.contains('open')?'▲':'▼'}
+</script>
+</body>
+</html>

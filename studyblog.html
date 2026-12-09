@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>勉強のひとことブログ — Синяя тушь</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cobalt:#1c3f94;
+  --cobalt-deep:#0f2566;
+  --sky:#7fa6e6;
+  --mist:#e8eefb;
+  --snow:#fbfcff;
+  --cream:#f7eed6;
+  --cream-deep:#eddfb8;
+  --ink:#16213f;
+  --serif:"PT Serif",Georgia,"Times New Roman",serif;
+  --sans:"PT Sans","Noto Sans JP",system-ui,sans-serif;
+  --display:"Ruslan Display","PT Serif",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--serif);line-height:1.75;font-size:17px}
+a{color:var(--cobalt)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+/* Гжельская кайма */
+.border-strip{
+  height:34px;
+  background-color:var(--cream);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='34' viewBox='0 0 46 34'%3E%3Cg fill='%231c3f94'%3E%3Cellipse cx='23' cy='9' rx='3.2' ry='6.5'/%3E%3Cellipse cx='23' cy='25' rx='3.2' ry='6.5'/%3E%3Cellipse cx='15' cy='17' rx='6.5' ry='3.2'/%3E%3Cellipse cx='31' cy='17' rx='6.5' ry='3.2'/%3E%3C/g%3E%3Ccircle cx='23' cy='17' r='2.6' fill='%23f7eed6'/%3E%3Cg fill='%237fa6e6'%3E%3Ccircle cx='2' cy='17' r='2'/%3E%3Ccircle cx='44' cy='17' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat-x;
+  background-position:center;
+  border-top:3px solid var(--cobalt);
+  border-bottom:3px solid var(--cobalt);
+}
+
+header.site{background:var(--cobalt-deep);color:var(--snow)}
+.bar{max-width:1040px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+.logo{font-family:var(--display);font-size:1.7rem;text-decoration:none;color:var(--snow);letter-spacing:.02em}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
+nav a{font-family:var(--sans);color:var(--mist);text-decoration:none;padding:4px 2px;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--sky);color:#fff}
+
+main{max-width:1040px;margin:0 auto;padding:0 24px}
+
+
+footer.site{background:var(--cobalt-deep);color:var(--mist);margin-top:40px}
+footer .inner{max-width:1040px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;font-family:var(--sans);font-size:.92rem}
+/* Блог об учёбе */
+.page-head{background:var(--cobalt);color:var(--snow);text-align:center;padding:44px 24px 38px}
+.page-head h1{font-family:var(--display);font-weight:400;font-size:clamp(2rem,5vw,3rem);margin:0 0 6px}
+.page-head p{margin:0;color:var(--mist);font-style:italic}
+.container{max-width:760px;margin:0 auto;padding:48px 24px 40px;display:flex;flex-direction:column;gap:22px}
+.back{align-self:flex-start;font-family:var(--sans);font-weight:700;text-decoration:none}
+.back:hover{text-decoration:underline}
+.entry{background:var(--snow);border:3px solid var(--cobalt);box-shadow:6px 6px 0 var(--cream-deep)}
+.entry-date{background:var(--cobalt-deep);color:var(--cream);font-family:var(--sans);font-weight:700;letter-spacing:.06em;padding:8px 18px}
+.entry-body{padding:18px 22px 20px;font-family:var(--sans);line-height:1.85}
+.entry-body p{margin:0}
+.entry-body strong{color:var(--cobalt)}
+.divider{height:10px;background:repeating-linear-gradient(90deg,var(--sky) 0 8px,transparent 8px 16px);opacity:.7}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="logo" href="index.html">Синяя тушь</a>
+    <nav aria-label="Главное меню">
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="translation.html" aria-current="page">Переводы</a></li>
+        <li><a href="blog.html">Блог</a></li>
+        <li><a href="gallery.html">Галерея</a></li>
+        <li><a href="contact.html">Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="border-strip" aria-hidden="true"></div>
+</header><div class="page-head"><h1>勉強のひとことブログ</h1><p>Ежедневные заметки об учёбе</p></div>
+<main class="container">
+<a class="back" href="translation.html">← Журнал переводов に戻る</a>
+<article class="entry"><div class="entry-date">2026 · 12 · 10</div><div class="entry-body"><p>ロシア語の勉強ブログを始めた。まずは格変化（6つの格）に慣れるところから。<strong>名詞の語尾が変わる</strong>のが日本語の「てにをは」みたいで面白い。</p></div></article>
+<div class="divider" aria-hidden="true"></div>
+<article class="entry"><div class="entry-date">2026 · 12 · 09</div><div class="entry-body"><p><strong>「Решено!」</strong>は「決まり！」というニュアンス。セリフ翻訳では、短い掛け声をどう日本語らしく、ロシア語らしくするかが課題。</p></div></article>
+<div class="divider" aria-hidden="true"></div>
+<!-- Добавляйте новые записи копированием блока article.entry -->
+<!--
+<article class="entry"><div class="entry-date">2026 · MM · DD</div><div class="entry-body"><p>日記の内容をここに書く。</p></div></article>
+<div class="divider" aria-hidden="true"></div>
+-->
+</main>
+<footer class="site">
+  <div class="border-strip" aria-hidden="true"></div>
+  <div class="inner">
+    <span>© 2026 Синяя тушь</span>
+    <span>Манга и переводы — Azalea Creative Room</span>
+  </div>
+</footer>
+</body>
+</html>
